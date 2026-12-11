@@ -1,0 +1,22 @@
+<script>
+  let employees = [
+    { eId: 101, name: "sanjay", sal: 5000, gender: "male" },
+    { eId: 104, name: "geeta", sal: 8000, gender: "female" },
+    { eId: 103, name: "sameer", sal: 7000, gender: "male" },
+    { eId: 102, name: "sita", sal: 9000, gender: "female" },
+    { eId: 105, name: "deepak", sal: 8000, gender: "male" },
+  ];
+  // 11. Count employees by gender. ex:{male:2,female:3}
+  let countEmp = employees.filter((emp) => emp.gender === "male").length;
+  console.log("Count employees by gender :", countEmp);
+
+  let genderCount = { male: 0, female: 0 };
+  for (emp of employees) {
+    if (emp.gender == "male") {
+      genderCount.male = genderCount.male + 1;
+    } else {
+      genderCount.female = genderCount.female + 1;
+    }
+  }
+  console.log("genderCount: ", genderCount);
+</script>

@@ -1,0 +1,12 @@
+<script>
+  let inputArr = [10, 20, 30, 40, 50, 10, 30, 50];
+  let resultObj = {};
+  for (ele of inputArr) {
+    if (resultObj[ele]) {
+      resultObj[ele] = resultObj[ele] + 1;
+    } else {
+      resultObj[ele] = 1;
+    }
+  }
+  console.log("occurances of each elements of an array : ", resultObj);
+</script>
