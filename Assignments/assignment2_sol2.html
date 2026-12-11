@@ -1,0 +1,13 @@
+<script>
+  let medicines = [
+    { mId: 301, name: "paracetamol", price: 50, company: "cipla", expiryYear: 2025 },
+    { mId: 303, name: "ibuprofen", price: 80, company: "sun", expiryYear: 2024 },
+    { mId: 302, name: "amoxicillin", price: 120, company: "cipla", expiryYear: 2026 },
+    { mId: 305, name: "cetirizine", price: 60, company: "abbott", expiryYear: 2026 },
+    { mId: 304, name: "azithromycin", price: 150, company: "sun", expiryYear: 2025 },
+  ];
+
+  // Q2. Filter medicines not yet expired (expiryYear > 2024), sort by price ascending.
+  let availableMedicines = medicines.filter((medicine) => medicine.expiryYear > 2024).sort((a, b) => a.price - b.price);
+  console.log("medicines not yet expired (expiryYear > 2024)", availableMedicines);
+</script>

@@ -1,0 +1,30 @@
+<script>
+  let products = [
+    { pId: 201, name: "laptop", price: 55000, category: "electronics", inStock: true },
+    { pId: 203, name: "shirt", price: 1200, category: "clothing", inStock: false },
+    { pId: 202, name: "phone", price: 30000, category: "electronics", inStock: true },
+    { pId: 205, name: "shoes", price: 3500, category: "clothing", inStock: true },
+    { pId: 204, name: "tablet", price: 25000, category: "electronics", inStock: false },
+  ];
+  // Q3. Add 'discountedPrice' to every product (10% discount on price).
+
+  let discountedProducts = products.map((product) => {
+    return {
+      ...product,
+      discountedPrice: product.price * 0.9,
+    };
+  });
+
+  console.log(discountedProducts);
+
+  /* 
+  Interview Pattern
+
+When asked to add or update a property for each object, think:
+
+array.map(obj => ({
+    ...obj,
+    newProperty: value
+}));
+  */
+</script>

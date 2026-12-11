@@ -1,0 +1,23 @@
+<script>
+  let medicines = [
+    { mId: 301, name: "paracetamol", price: 50, company: "cipla", expiryYear: 2025 },
+    { mId: 303, name: "ibuprofen", price: 80, company: "sun", expiryYear: 2024 },
+    { mId: 302, name: "amoxicillin", price: 120, company: "cipla", expiryYear: 2026 },
+    { mId: 305, name: "cetirizine", price: 60, company: "abbott", expiryYear: 2026 },
+    { mId: 304, name: "azithromycin", price: 150, company: "sun", expiryYear: 2025 },
+  ];
+  // Q9. Find medicine with highest price (without using sort()).
+  let highestMedicinePrice = medicines.reduce((max, medicine) => {
+    return medicine.price > max.price ? medicine : max;
+  });
+  // Alternative using forEach()
+  let maxMedicine = medicines[0];
+
+  medicines.forEach((medicine) => {
+    if (medicine.price > maxMedicine.price) {
+      maxMedicine = medicine;
+    }
+  });
+
+  console.log(maxMedicine);
+</script>

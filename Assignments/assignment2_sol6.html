@@ -1,0 +1,43 @@
+<script>
+  // Q6. Merge products with stockInfo using pId (add qty to each product).
+
+  let products = [
+    { pId: 201, name: "laptop", price: 55000, category: "electronics", inStock: true },
+    { pId: 203, name: "shirt", price: 1200, category: "clothing", inStock: false },
+    { pId: 202, name: "phone", price: 30000, category: "electronics", inStock: true },
+    { pId: 205, name: "shoes", price: 3500, category: "clothing", inStock: true },
+    { pId: 204, name: "tablet", price: 25000, category: "electronics", inStock: false },
+  ];
+  let stockInfo = [
+    { pId: 201, qty: 10 },
+    { pId: 202, qty: 0 },
+    { pId: 203, qty: 5 },
+    { pId: 204, qty: 3 },
+    { pId: 205, qty: 8 },
+  ];
+
+  // approach1
+  let stockMap = stockInfo.reduce((map, item) => {
+    map[item.pId] = item.qty;
+    return map;
+  }, {});
+
+  let mergedProducts1 = products.map((product) => ({
+    ...product,
+    qty: stockMap[product.pId] || 0,
+  }));
+
+  console.log(mergedProducts1);
+
+  // approach2
+  let mergedProducts2 = products.map((product) => {
+    let stock = stockInfo.find((item) => item.pId === product.pId);
+
+    return {
+      ...product,
+      qty: stock ? stock.qty : 0,
+    };
+  });
+
+  console.log(mergedProducts2);
+</script>

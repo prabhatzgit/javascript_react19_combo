@@ -1,0 +1,21 @@
+<script>
+  let products = [
+    { pId: 201, name: "laptop", price: 55000, category: "electronics", inStock: true },
+    { pId: 203, name: "shirt", price: 1200, category: "clothing", inStock: false },
+    { pId: 202, name: "phone", price: 30000, category: "electronics", inStock: true },
+    { pId: 205, name: "shoes", price: 3500, category: "clothing", inStock: true },
+    { pId: 204, name: "tablet", price: 25000, category: "electronics", inStock: false },
+  ];
+  /* Q1. Filter products where inStock: false and apply 20% price hike.
+ Expected: shirt 1200->1440, tablet 25000->30000 */
+
+  let outOfStockProducts = products
+    .filter((product) => product.inStock === false)
+    .map((product) => {
+      return {
+        ...product,
+        price: product.price * 1.2,
+      };
+    });
+  console.log(outOfStockProducts);
+</script>

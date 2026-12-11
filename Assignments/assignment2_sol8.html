@@ -1,0 +1,56 @@
+<script>
+  /* 
+   Q8. Group students by city and find average marks per city.
+   Expected: { delhi: 63.5, mumbai: 65, pune: 88 }
+  */
+  let students = [
+    { sId: 401, name: "ravi", marks: 72, grade: "B", city: "delhi" },
+    { sId: 403, name: "priya", marks: 91, grade: "A", city: "mumbai" },
+    { sId: 402, name: "arjun", marks: 55, grade: "C", city: "delhi" },
+    { sId: 405, name: "sneha", marks: 88, grade: "A", city: "pune" },
+    { sId: 404, name: "rohit", marks: 40, grade: "D", city: "mumbai" },
+  ];
+
+  let cityData = students.reduce((acc, student) => {
+    if (!acc[student.city]) {
+      acc[student.city] = {
+        totalMarks: 0,
+        count: 0,
+      };
+    }
+
+    acc[student.city].totalMarks += student.marks;
+    acc[student.city].count++;
+
+    return acc;
+  }, {});
+
+  let averageMarksByCity = {};
+
+  for (let city in cityData) {
+    averageMarksByCity[city] = cityData[city].totalMarks / cityData[city].count;
+  }
+
+  console.log(averageMarksByCity);
+
+  /* 
+
+  Interview-Friendly One-Liner Approach
+  let cityStats = students.reduce((acc, { city, marks }) => {
+    acc[city] ??= { total: 0, count: 0 };
+    acc[city].total += marks;
+    acc[city].count++;
+    return acc;
+  }, {});
+  
+  let result = Object.fromEntries(
+    Object.entries(cityStats).map(([city, data]) => [
+      city,
+      data.total / data.count
+    ])
+  );
+  
+  console.log(result);
+
+  */
+</script>

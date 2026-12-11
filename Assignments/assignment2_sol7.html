@@ -1,0 +1,38 @@
+<script>
+  /* Q7. Count occurrence of each grade.
+ Expected: { A: 2, B: 1, C: 1, D: 1 } */
+
+  let students = [
+    { sId: 401, name: "ravi", marks: 72, grade: "B", city: "delhi" },
+    { sId: 403, name: "priya", marks: 91, grade: "A", city: "mumbai" },
+    { sId: 402, name: "arjun", marks: 55, grade: "C", city: "delhi" },
+    { sId: 405, name: "sneha", marks: 88, grade: "A", city: "pune" },
+    { sId: 404, name: "rohit", marks: 40, grade: "D", city: "mumbai" },
+  ];
+
+  let gradeCount = students.reduce((count, student) => {
+    count[student.grade] = (count[student.grade] || 0) + 1;
+    return count;
+  }, {});
+
+  console.log(gradeCount);
+
+  /* 
+  
+  Interview Pattern
+
+  Count frequency of anything:
+
+  array.reduce((count, item) => {
+  count[item] = (count[item] || 0) + 1;
+  return count;
+  }, {});
+  
+  Examples:
+
+  Count grades
+  Count cities
+  Count product categories
+  Count occurrences of words in a sentence
+  */
+</script>

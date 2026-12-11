@@ -1,0 +1,39 @@
+<script>
+  let medicines = [
+    { mId: 301, name: "paracetamol", price: 50, company: "cipla", expiryYear: 2025 },
+    { mId: 303, name: "ibuprofen", price: 80, company: "sun", expiryYear: 2024 },
+    { mId: 302, name: "amoxicillin", price: 120, company: "cipla", expiryYear: 2026 },
+    { mId: 305, name: "cetirizine", price: 60, company: "abbott", expiryYear: 2026 },
+    { mId: 304, name: "azithromycin", price: 150, company: "sun", expiryYear: 2025 },
+  ];
+  // Q5. Find total price of all medicines by company 'cipla'.
+  let totalPrice = medicines
+    .filter((medicine) => medicine.company === "cipla")
+    .reduce((sum, medicine) => sum + medicine.price, 0);
+
+  console.log(totalPrice);
+
+  /* 
+  
+  Interview Pattern
+  Filter + Sum
+  array
+  .filter(item => condition)
+  .reduce((sum, item) => sum + item.value, 0);
+
+  How reduce() works
+
+  Syntax:
+
+  array.reduce((accumulator, currentValue) => {
+    // logic
+  }, initialValue);
+
+  Here:
+
+  sum         -> accumulator
+  medicine    -> current item
+  0           -> initialValue
+
+  */
+</script>

@@ -1,0 +1,52 @@
+<script>
+  let products = [
+    { pId: 201, name: "laptop", price: 55000, category: "electronics", inStock: true },
+    { pId: 203, name: "shirt", price: 1200, category: "clothing", inStock: false },
+    { pId: 202, name: "phone", price: 30000, category: "electronics", inStock: true },
+    { pId: 205, name: "shoes", price: 3500, category: "clothing", inStock: true },
+    { pId: 204, name: "tablet", price: 25000, category: "electronics", inStock: false },
+  ];
+
+  // Q4. Group products by category.
+  // Expected: { electronics: [{},{},{}], clothing: [{},{}] }
+  let groupedProducts = products.reduce((group, product) => {
+    let category = product.category;
+
+    if (!group[category]) {
+      group[category] = [];
+    }
+
+    group[category].push(product);
+
+    return group;
+  }, {});
+
+  console.log(groupedProducts);
+
+  /* 
+
+Interview Pattern
+
+Grouping any array of objects:
+
+array.reduce((group, item) => {
+  const key = item.property;
+ 
+  if (!group[key]) {
+    group[key] = [];
+  }
+ 
+  group[key].push(item);
+ 
+  return group;
+}, {});
+
+Examples:
+
+Group employees by department.
+Group students by grade.
+Group products by category.
+Group medicines by company.
+
+*/
+</script>
