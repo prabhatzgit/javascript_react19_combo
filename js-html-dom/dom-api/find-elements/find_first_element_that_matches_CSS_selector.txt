@@ -1,0 +1,16 @@
+🔎 Explanation
+document.querySelector(".demo") → Finds the first element with class demo.
+
+You can use any valid CSS selector:
+
+"#idName" → by ID
+
+".className" → by class
+
+"tagName" → by tag
+
+"div > p" → nested selector
+
+👉 Unlike getElementsByClassName or getElementsByTagName, which return collections, querySelector returns just one element (the first match).
+
+Would you like me to also show you how querySelectorAll works, so you can grab all matching elements instead of just the first?

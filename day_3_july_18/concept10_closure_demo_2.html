@@ -1,0 +1,30 @@
+<body>
+  <h1>Count:<span>0</span></h1>
+  <!-- <h1>CountFurther:<span>0</span></h1> -->
+  <button onclick="increment()">IncrementTo0</button>
+  <button onclick="incrementFurther()">IncrementToFurther</button>
+  <button onclick="sayHi()">sayHi</button>
+
+  <script>
+    // once click on increment button count is increased from 0 -> 1. But next time if we click,
+    // it is not increasing further
+    // because count value is reassigned to 0
+    let countFurther = 0; // Global scope
+    function increment() {
+      let count = 0; // Function scope
+      count = count + 1;
+      document.querySelector("span").innerText = count;
+    }
+    function incrementFurther() {
+      //let countFurther = 0; // Function scope
+      countFurther = countFurther + 1;
+      // can we have two span or not
+      document.querySelector("span").innerText = countFurther;
+    }
+    function sayHi() {
+      console.log("Hiiiiiiiiiii");
+      //count = count + 1;
+      //document.querySelector('span').innerText = count;
+    }
+  </script>
+</body>

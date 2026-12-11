@@ -1,0 +1,74 @@
+To transform the array:
+	map(func) – creates a new array from original array by calling func for every element.
+	sort(func) – sorts the array in-place, then returns it.
+	toSorted() - creates a new array and sorts
+	reverse	() – reverses the array in-place, then returns it.
+	toReversed() - creates a new array and reverses
+	split/join – convert a string to array and back.
+	reduce(func, initial) – calculate a single value over the array by calling func for 	each element and passing an intermediate result between the calls.
+	flat()   - creates a new array with the elements of the subarrays concatenated into it.flat(Infinity) , flat() also removes holes in array
+	flatMap() - maps each element in an array using a mapping function and then flattens the results into a new array
+
+
+
+Array Copy
+==========
+let arr1 = [10, 20];
+let arr2 = arr1;  // address/reference copy ( Not value copy)
+-A new array is not being created, rather same address is being assigned to arr2
+-Both arr1 & arr2 are holding the same address
+
+let arr1 = [10, 20, [30, 31]];
+let arr2 = [...arr1]; // value copy - shallow copy
+
+let arr3 = [10, 20, [30, 31]];
+let arr4 = structuredClone(arr3); // value copy - Deep Copy
+
+-A shallow copy of an array is a copy whose nested elements share the same references.
+ (Nested arrays will not be copied by value)
+-A deep copy of an array is a copy whose nested elements do not share the same references.
+
+
+
+
+Array Mutability
+================
+   const cars = ['Tata', 'Honda'];
+    cars.push('maruti');  // adding element - yes
+    delete cars[1];       // deleting element - yes
+    console.log(cars);  // ['Tata', empty, 'maruti']
+    // const is not enough to block all these operations on array
+
+    let fruits = ['Mango', 'Apple']
+    Object.freeze(fruits); // fruits array is frozen
+    fruits.push('orange');  // Cannot add property 2, object is not extensible
+    delete fruits[1];  
+    console.log(fruits);
+
+
+
+
+
+ECMAScript_6  and Beyond
+========================
+1. let & const
+2. Template Literals: Enables multiline strings and variable inclusion for improved
+readability.
+3. for-in & for-of Loop
+4. Arrow Function: Concise syntax for anonymous functions with lexical scoping.
+5. Default Parameter Value
+6. REST parameter
+7. Spread Operator
+8. Destructuring (Array & Object): Simplifies extraction of values from arrays or objects.
+9. Enhanced Object Literals: Introduces shorthand notation for defining object methods and
+dynamic property names.
+10. Classes
+11. Modules (import/export)
+12. Optional Chaining
+13. Nullish Coalescing
+14. Map & Set , WeakMap & WeakSet
+15. Promise , async-await: Streamlines asynchronous programming with a cleaner, structured
+approach.
+16. Generators
+17. Proxy & Reflect
+18. Dynamic Import

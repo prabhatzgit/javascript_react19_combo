@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="container">
+      <p id="first-p">Exising Paragraph</p>
+    </div>
+    <button onclick="addNewElement()">Add Element</button>
+    <script>
+      function addNewElement() {
+        // 1. Create a new <p> element
+        const newParagraph = document.createElement("p");
+        // 2. Add content to the new element
+        newParagraph.textContent = "This is a dynamically added paragraph!";
+        // 3. Select the target parent container
+        const container = document.getElementById("container");
+        // 4. Append the new paragraph inside the container
+        container.appendChild(newParagraph);
+        const elements = document.getElementsByTagName("first-p");
+        console.log("elements : " + elements.length);
+      }
+    </script>
+  </body>
+</html>

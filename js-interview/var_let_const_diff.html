@@ -1,0 +1,97 @@
+<script>
+  //  attribute                    var					let						 const
+  //===============================================================================================
+
+  //1. Value Change          value can be changed    value can be changed       cann't be changed
+
+  // using var
+  var x = 10;
+
+  // using let
+  let y = 20;
+
+  // using const
+  const z = 40;
+
+  console.log("initial value of var : " + x);
+  x = 20;
+  console.log("updated value of var : " + x);
+
+  console.log("initial value of let : " + y);
+  y = 30;
+  console.log("updated value of let : " + y);
+
+  console.log("initial value of const : " + z);
+  z = 50;
+  console.log("updated value of const : " + z); // Uncaught TypeError: Assignment to constant variable.
+
+  //  attribute                    var					          let						     const
+  // ===============================================================================================
+  // 3. declaration without   initialization is		  initialization is		    mandatory
+  //    initialization:       not mandatory         not mandatory
+
+  // Using var
+  var a; // declaration without initialization is allowed
+  console.log("var a:", a); // Output: undefined
+
+  // Using let
+  let b; // declaration without initialization is allowed
+  console.log("let b:", b); // Output: undefined
+
+  // Using const
+  // ❌ Error: Missing initializer in const declaration
+  // 'const' declarations must be initialized.javascript
+  // const c;
+  // Uncommenting the above line will throw: "SyntaxError: Missing initializer in const declaration"
+
+  //  attribute                    var					              let						            const
+  // ===============================================================================================
+  // access without          accessible without       inaccessible without       inaccessible without
+  // initialization:         initialization           initialization             initialization
+  //                         (default: undefined)     (throws 'ReferenceError')  (throws 'ReferenceError')
+
+  // var
+  console.log("var a: ", a);
+
+  // let
+  console.log("let b: ", b);
+
+  // const
+  // console.log("const c: ", c);
+
+  function testScope() {
+    if (true) {
+      // var is function-scoped (or global if outside a function)
+      var a = "I am var";
+
+      // let is block-scoped
+      let b = "I am let";
+
+      // const is also block-scoped
+      const c = "I am const";
+
+      console.log("Inside block:");
+      console.log("var a:", a); // Accessible
+      console.log("let b:", b); // Accessible
+      console.log("const c:", c); // Accessible
+    }
+
+    console.log("\nOutside block:");
+    console.log("var a:", a); // ✅ Accessible (function/global scope)
+
+    // ❌ These will throw ReferenceError because let/const are block-scoped
+    try {
+      console.log("let b:", b);
+    } catch (error) {
+      console.log("let b: Error -", error.message);
+    }
+
+    try {
+      console.log("const c:", c);
+    } catch (error) {
+      console.log("const c: Error -", error.message);
+    }
+  }
+
+  testScope();
+</script>

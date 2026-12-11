@@ -1,0 +1,43 @@
+<!-- 
+
+In JavaScript, the call, apply, and bind methods are used to
+manipulate how a function is invoked and set the value of this within the function. 
+
+-->
+
+<script>
+  // 1. call() The method is used to invoke a function with a specified value an arguments provided individually.
+
+  function sayHelloCall(greeting) {
+    console.log(greeting + " " + this.name);
+  }
+  const helloPersonCall = { name: "John" };
+  helloPersonCall.call(helloPerson, "Hello"); // Outputs: Hello John;
+
+  // 2. apply() - The method is similar to , but it accepts arguments are provided as an array.
+  function sayHelloApply(greeting) {
+    console.log(greeting + " " + this.name);
+  }
+  const helloPersonApply = { name: "John" };
+  helloPersonApply.apply(person, ["Hello"]); // Outputs: Hello John;
+
+  // 3. bind() - The method creates a new function with a specified value and, optionally, initial arguments
+
+  function sayHelloBind(greeting) {
+    console.log(greeting + " " + this.name);
+  }
+  const person = { name: "John" };
+  const sayHelloToJohn = sayHelloBind.bind(person);
+  sayHelloToJohn("Hello");
+  // Outputs: Hello John
+</script>
+
+<!-- 
+
+Here, bind is used to create a new function (sayHelloToJohn) where is permanently set to . 
+When calling sayHelloToJohn, it's as if you're calling sayHello with person as 'this'.
+
+These methods are especially useful when dealing with functions that
+are part of objects or classes, and you want to explicitly set the context (this) for their execution. 
+
+-->

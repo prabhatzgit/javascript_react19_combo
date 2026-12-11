@@ -1,0 +1,24 @@
+<!-- 
+ 
+The literal expression "use strict"instructs the browser to use the javascript code in the Strict mode.
+
+This way it prevents certain actions from being taken and throws more exceptions.
+
+Strict mode helps in writing "secure" JavaScript by notifying "bad syntax" into real errors.
+
+The strict mode is declared by adding "use strict"; to the beginning of a script or a function.
+
+If declared at the beginning of a script, it has global scope. 
+
+-->
+<script>
+  "use strict";
+  x = 15; // ReferenceError: x is not defined
+  console.log(x);
+  function strict_function() {
+    "use strict";
+    x = "Test message";
+    console.log("x" + x);
+  }
+  strict_function(); // ReferenceError: x is not defined
+</script>

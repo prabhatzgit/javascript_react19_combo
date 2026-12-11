@@ -1,0 +1,15 @@
+<script>
+  // Null is a primitive: It represents the intentional absence of any object value.
+  // Early JavaScript memory model: Values were stored with type tags. Objects had the tag 000. Null was represented as all zeroes (0x00), which matched the object tag.
+  // Result: typeof null incorrectly returned "object".
+  // Spec decision: The ECMAScript committee documented this as a known bug but chose not to fix it because changing it would break backward compatibility across the web.
+
+  // Backward compatibility means that when a system, language, or software evolves, it continues to support older versions or behaviors so that existing applications don’t break. In other words, new updates remain compatible with code, data, or features written for previous versions.
+
+  //⚠️ Key Takeaways
+  //typeof null === "object" is a bug that has persisted for nearly 30 years.
+
+  //Null is not an object; it is a primitive.
+
+  //Don’t rely on typeof for null checks. Use === null or == null depending on your needs.
+</script>

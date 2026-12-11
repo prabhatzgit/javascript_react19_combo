@@ -1,0 +1,25 @@
+<script>
+  var a = 10; // Global object
+  let b = 20; // Script object because they see inside script
+  const c = 30; // Script
+
+  function f1() {
+    let d = 40; // d variable in outer function
+    function f2() {
+      console.log("f2: ", a, b, c, d);
+      // prints a variable from Global scope
+      // prints b and c from script scope
+      // print d variable from closure scope on the console, Please check while practice this code
+      // How ?
+      // Why f1() has closure scope
+      // f1() two scopes Script and Global
+    }
+    f2();
+    // console.dir() helps to know which variable is being called from which scope
+    console.dir(f2);
+    // Why f2() doesn't have closure scope
+    // Outer function doesn't have closure scopes
+  }
+  f1();
+  console.dir(f1);
+</script>

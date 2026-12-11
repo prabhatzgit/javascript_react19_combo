@@ -1,0 +1,21 @@
+<script>
+  // 1. Global scope, this refers to Window object
+  console.log("Global Scope: ", this); // this = Window
+
+  // 2. Object scope, this refers to object
+  let obj = {
+    f1: function () {
+      console.log("inside object method: ", this); // this = Obj
+    },
+  };
+  obj.f1();
+
+  //3. User class, this refers to User class
+  class Student {
+    getName() {
+      console.log(this); // this = Student
+    }
+  }
+  let std = new Student();
+  std.getName();
+</script>

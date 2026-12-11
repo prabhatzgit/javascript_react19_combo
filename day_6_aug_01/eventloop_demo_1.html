@@ -1,0 +1,48 @@
+<script>
+  // callstack + eventloop + queue(micro,macro)
+  console.log("Global code starts here...");
+
+  function f1() {
+    console.log("This is f1...");
+  }
+  function f2() {
+    console.log("This is f2...");
+  }
+  function f3() {
+    console.log("This is f3...");
+  }
+  function f4() {
+    console.log("This is f4...");
+  }
+
+  f1();
+  setTimeout(f2, 0);
+  Promise.resolve().then(f3);
+  f4();
+  // call happens from f1() to f4(), at what order they will execute
+  //Global code starts here...
+  //This is f1...
+  //This is f4...
+  //Global code ends here...
+  // when all the regular function code executed, then event loop prioritize to bring the functions from microtask queue and then macrotask queue
+  //This is f3...
+  //This is f2...
+
+  // 🧩 Event Loop Queues
+  // Macrotask Queue (a.k.a. Task Queue)
+
+  // Holds tasks like setTimeout, setInterval, setImmediate, DOM events, and I/O callbacks.
+
+  // These run after the current call stack is empty and after all microtasks have finished.
+
+  // Microtask Queue
+
+  // Holds promise callbacks (.then, .catch, .finally) and process.nextTick (Node.js).
+
+  // Runs immediately after the current synchronous code finishes, before macrotasks.
+  // to undestand this above flow, open js visualizer
+  console.log("Global code ends here...");
+
+  // 🔎 Callback Function
+  // A callback is a function that’s passed as an argument to another function, and then invoked by that function:
+</script>

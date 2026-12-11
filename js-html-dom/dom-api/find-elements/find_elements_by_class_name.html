@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch Elements By Class Name</title>
+  </head>
+  <body>
+    <h1>JavaScript DOM Practice</h1>
+    <p class="demo">First Paragraph</p>
+    <p class="demo">Second Paragraph</p>
+    <p class="demo">Third Paragraph</p>
+    <p class="demo2">Fourth Paragraph</p>
+    <p class="demo3">Fifth Paragraph</p>
+    <p>Not in this demo class</p>
+    <script>
+      // Get all elements with class "demo"
+      const elements = document.getElementsByClassName("demo");
+      // Log how many elements we found
+      console.log("Number of elements with class demo : " + elements.length);
+      // Access the first element
+      console.log("First Element Text : " + elements[0].innerText);
+      // Change the content of the second element
+      elements[1].innerHTML = "Paragraph Name has been modified";
+      // Loop through all elements with class "demo"
+      for (let i = 0; i < elements.length; i++) {
+        console.log("Elements with demo class : " + elements[i].innerText);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>JavaScript HTML DOM</h1>
+    <h2>The getElementById() Method</h2>
+
+    <p id="demo"></p>
+
+    <script>
+      // Access a paragraph Element
+      const myPara = document.getElementById("demo");
+      // Here How to see the original property
+      console.log("Original innerHTML:", myPara.innerHTML);
+      console.log("Original innerHTML:", myPara.textContent);
+
+      // Change the content of the Element
+
+      myPara.innerHTML = "Hello World!";
+      console.log("Updated innerHTML:", myPara.innerHTML); //changes the property
+    </script>
+  </body>
+</html>

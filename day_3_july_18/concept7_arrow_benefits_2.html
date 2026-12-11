@@ -1,0 +1,30 @@
+<script>
+  class Student {
+    firstName = "Sachin";
+    lastName = "Tendulkar";
+    fullName1() {
+      console.log("FullName-1: ", this);
+      console.log(this.firstName, this.lastName);
+    }
+    fullName2 = () => {
+      console.log("FullName-2: ", this);
+      console.log(this.firstName, this.lastName);
+    };
+  }
+  let stdObj = new Student();
+  stdObj.fullName1(); // Sachin Tendulkar  (this = student)
+  stdObj.fullName2(); // Sachin Tendulkar (this = Student)
+
+  // Arrow Function: It can be stored into a variable and can be called.
+  let a = stdObj.fullName2;
+  a();
+  let b = a;
+  b();
+  let c = b;
+  c();
+
+  // Regular Function: If we store into a variable and try to call with variable it will give error
+  // So, regular function should call by user objects. Here stdObj
+  let x = stdObj.fullName1;
+  x();
+</script>

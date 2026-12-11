@@ -1,0 +1,26 @@
+<script>
+  var a = 10; // Global
+  let b = 20; // Script
+  const c = 30; // Script
+
+  function f1() {
+    let d = 40; // d variable in outer function
+    // Case: Variable is in outer function. But, inner function is not using it
+    // Then closure scope
+    function f2() {
+      console.log("f2: ", a, b, c);
+      // even though f2() is inner function, it is not using the variable from outer function
+    }
+    f2();
+    console.dir(f2);
+    function f3() {
+      console.log("f3: ", a, b, c, d);
+      // as soon as it starts using the d variable from outer scope, closure scope will created for f2()
+    }
+    f3();
+    console.dir(f3);
+  }
+  // For f1(), closure function will never be created as it is a outer function.
+  f1();
+  console.dir(f1);
+</script>

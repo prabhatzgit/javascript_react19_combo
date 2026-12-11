@@ -1,0 +1,14 @@
+-innerHTML preserves the  tag.
+-textContent strips it and gives only the readable text.
+
+⚠️ Important Considerations
+Performance: textContent is usually faster because it doesn’t parse HTML.
+
+Security: innerHTML can introduce Cross-Site Scripting (XSS) vulnerabilities if you insert untrusted user input. Always sanitize before using.
+
+Event Listeners: Updating with innerHTML can remove event listeners on child elements, while textContent does not affect structure.
+
+✅ When to Use
+Use innerHTML → When you need to build or modify HTML layouts dynamically (e.g., adding <li> items to a list).
+
+Use textContent → When you only need to insert or read plain text safely (e.g., showing user input or code snippets).

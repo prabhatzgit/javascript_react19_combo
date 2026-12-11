@@ -1,0 +1,51 @@
+<script>
+  let num = 10;
+  let str = "Prabhat";
+  let bool = true;
+  let obj = {};
+  let func = function () {};
+
+  const user = {
+    profile: {
+      name: "Prabhat",
+      age: 30,
+    },
+  };
+
+  const user1 = {
+    profile: {
+      name: "",
+      age: 30,
+    },
+  };
+
+  console.log(typeof num);
+  console.log(typeof str);
+  console.log(typeof bool);
+  console.log(typeof obj);
+  console.log(typeof func);
+  // because of a historical bug in JavaScript’s early implementation.
+  console.log(typeof null);
+
+  // ✅ Correct Ways to Check for null
+  let nullCheck = null;
+  // 1. Strict equality check:
+  if (nullCheck === null) {
+    console.log("Prints Null value : " + nullCheck);
+  }
+  // 2. Loose equality (checks for null or undefined):
+  if (nullCheck == null) {
+    // true if value is null or undefined
+    console.log("Prints Null value : " + nullCheck, bool);
+  }
+
+  // 3. Using optional chaining
+  console.log(user?.profile?.name);
+
+  //🔑 Key Points
+  //?. checks if the property exists before accessing it.
+
+  //If the property is null or undefined, it returns undefined instead of throwing an error.
+
+  //This is especially useful when dealing with nested objects where some properties may not exist.
+</script>

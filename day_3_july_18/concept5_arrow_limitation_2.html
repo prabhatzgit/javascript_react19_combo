@@ -1,0 +1,31 @@
+<body>
+  <button id="btn1">Button-1</button>
+  <button id="btn2">Button-2</button>
+  <button id="btn3">Button-3</button>
+
+  <script>
+    // Regular Function
+    function changeColor() {
+      // how/where the function is invoked
+      console.log(this); // this = btn1 / btn2 / btn3 (dynamic)
+      //this.style.backgroundColor = 'red'; // this = the button which triggers click event
+    }
+
+    // Case1:
+    document.getElementById("btn1").addEventListener("click", changeColor);
+    document.getElementById("btn2").addEventListener("click", changeColor);
+    document.getElementById("btn3").addEventListener("click", changeColor);
+
+    let changeColorArrow = () => {
+      // it care where the function is written
+      // Why it don't care how/where the function is invoked
+      // this function is written inside the script directly
+      // this keyword function is written in Window context (how to know if this kwyword is used inside a function, it is a static )
+      console.log(this); // this = window (static)
+      this.style.backgroundColor = "red"; // this = window all the time
+    };
+    document.getElementById("btn1").addEventListener("click", changeColorArrow);
+    document.getElementById("btn2").addEventListener("click", changeColorArrow);
+    document.getElementById("btn3").addEventListener("click", changeColorArrow);
+  </script>
+</body>

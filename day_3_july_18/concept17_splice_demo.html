@@ -1,0 +1,15 @@
+<script>
+  let arr = [10, 20, 30, 40];
+  // using splice, we can do multiple operations.
+  // splice: 1.only delete   2.only add   3.both delete & add
+  // splice(index,#elements to remove, elements to add)
+  arr.splice(1, 2); // 1.only delete
+  console.log(arr); // output: [10, 40]
+
+  arr.splice(1, 0, 20, 30); // 1.only add
+  // go to index 1, delete 0 items, and then add 20 and 30
+  console.log(arr); // [10, 20, 30, 40];
+
+  arr.splice(1, 2, 25, 35); // both delete and add
+  console.log(arr); // [10, 25, 35, 40];
+</script>

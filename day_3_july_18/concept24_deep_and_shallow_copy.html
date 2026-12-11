@@ -1,0 +1,25 @@
+<script>
+  let employeeShallowCopy = {
+    id: 101,
+    name: "John",
+    skills: ["Java", "Spring"],
+  };
+
+  let shallowCopy = structuredClone(employeeShallowCopy);
+
+  shallowCopy.skills.push("React");
+
+  console.log(employeeShallowCopy.skills); //o/p: ["Java", "Spring", "React"]
+
+  let employeeDeepCopy = {
+    id: 101,
+    name: "John",
+    skills: ["Java", "Spring"],
+  };
+
+  let deepCopy = structuredClone(employeeDeepCopy);
+
+  deepCopy.skills.push("React");
+
+  console.log(employeeDeepCopy.skills); //o/p: ["Java", "Spring"]
+</script>

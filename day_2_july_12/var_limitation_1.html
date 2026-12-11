@@ -1,0 +1,11 @@
+<script>
+  // var doesn't support block scope
+  function demo1() {
+    var a = 10;
+    console.log("Inside a function : ", a);
+  }
+  demo1();
+  console.log("Inside a function : ", a);
+  // a var variable declared inside a function is not accessible outside the function 
+  // this is expected
+</script>

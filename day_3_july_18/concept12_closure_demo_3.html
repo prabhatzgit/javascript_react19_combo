@@ -1,0 +1,31 @@
+<body>
+  <h1>Count:<span>0</span></h1>
+  <button onclick="increment()">Increment</button>
+  <button onclick="sayHi()">sayHi</button>
+
+  <script>
+    // 1. declare a function
+    function initializeCount() {
+      // 2. declare a variable
+      let count = 0; // Function scope
+      // 3. this function return an inner function
+      return function () {
+        // 4. this inner function will have repetitive code
+        count = count + 1;
+        document.querySelector("span").innerText = count;
+      };
+    }
+
+    // call the outer function and return of the function is also a function and keep it in a variable
+    let increment = initializeCount();
+    // this increment function access to outer function's data and this is called closure
+    console.dir(increment);
+
+    function sayHi() {
+      console.log("Hiiiiiiiiiii");
+      count = count + 1;
+      document.querySelector("span").innerText = count;
+    }
+    // Please refer to concept12_closure_demo_3.png
+  </script>
+</body>

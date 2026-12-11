@@ -1,0 +1,98 @@
+Softwares to install
+=====================
+1. vscode editor : https://code.visualstudio.com/download
+
+2. NodeJS : https://nodejs.org/en/download
+
+
+
+Web Development
+===============
+-Developing website
+
+
+1. FrontEnd: User Interface ( Look & Feel )
+        Why we use below features
+        HTML: It is used to add content ( button, inputbox, div, p, table, list )
+        CSS:  It is used for Styling (ex: to make the h1 red color)( border , color , background, margin, padding )
+        Bootstrap: It is a CSS Library which has pre-defined css classes (ex: text-center -> to make align the text in center). Container, row, col, Card, text-center, text-truncate, etc ... All these are bootstrap classes which helps to make our page better.
+
+        Javascript: To make the Dynamic pages, 
+        add behaviour. Here behaviour means to add the logic
+        Let's say: If you click on Buy Now button, it will allow to buy the product.
+        React: Javascript library 
+
+2. BackEnd: Develop REST APIs
+            urls like: https://fakestoreapi.com/products
+
+3. DataBase: Holds the data ( oracle, mysql, mongoDB, Postgre )
+
+
+
+Product list
+============
+1. Create an HTML File
+
+2. !  ( Emmet / shortcut ) add boilerplate code 
+   https://docs.emmet.io/cheat-sheet/
+
+3. Add HTML , CSS, Javascript code in concept1_product_list.html
+
+4. To Open/Run HTML File in Browser
+    a. install vscode extension ( live sever / open in browser)
+    b. alt+b  /  alt+shift+b
+  
+
+
+How to add/include Bootstrap in any HTML File
+=============================================
+add CDN Link of bootstrap in HTML file using <link>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+Once above bootstrap link added in html page, bootstrap will available in the html page.
+
+To make ProductList aligned, we used bootstrap class text-center.
+
+This above links ensures us bootstrap available to our html file.
+
+To fetch the list of product that is dynamic content data we want to fetch the data from APIs.
+
+if we want the page to be dynamic, then we need to use Javascript.
+
+Iterate product array and display the cards in it. To do this we need a bootstrap class
+container (hit -> div.container), row (hit -> div.row) which helps all the cards to align in one row.
+
+
+
+Most Commonly Used Javascript Objects
+======================================
+console : log(), warn(), error(), table(), time(), timeEnd()
+document : write(), getElementById(), querySelector()
+window : alert(), confirm(), prompt(), atob(), btoa()
+Math :  max() , min()
+Array : push(), filter(), reduce()
+Object :  assign(), keys(), values()
+JSON :  stringify(), parse()
+
+
+alert() : Display Informative Message
+          Message + Ok
+
+confirm() : User Confirmation
+            Message + Ok(true)    cancel(false)
+
+prompt() : To Collect User Input 
+           inputbox + message + ok,cancel    
+
+JavaScript role is to play in web development compared to HTML and CSS is
+JavaScript provides interactive functionality and dynamic behavior for the web page.
+
+
+JavaScript typically interact with HTML and CSS on a webpage
+JavaScript interacts with the page to change content and styles dynamically.
+
+relationship between JavaScript, HTML, and CSS
+HTML is a markup language and CSS is a stylesheet language, while JavaScript is a programming language.
+
+JavaScript DOM
+                   

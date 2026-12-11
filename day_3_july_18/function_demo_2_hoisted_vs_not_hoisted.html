@@ -1,0 +1,16 @@
+<script>
+  add(100, 200); // hoisting: can call before the function
+  function add(a, b) {
+    console.log(`Addition of ${a} and ${b} is ${a + b}`);
+  }
+  add(10, 20);
+
+  sub(200, 10);
+  // If we try to call the function before it, then
+  // hoisted_vs_not_hoisted.html:8 Uncaught ReferenceError: Cannot access 'sub' before initialization at hoisted_vs_not_hoisted.html:8:3
+
+  let sub = function (a, b) {
+    console.log(`Subtraction of ${a} and ${b} is ${a - b}`);
+  };
+  sub(20, 10);
+</script>

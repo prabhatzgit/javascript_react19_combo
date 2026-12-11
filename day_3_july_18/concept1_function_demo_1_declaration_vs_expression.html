@@ -1,0 +1,26 @@
+<script>
+  // Function Declaration are named
+  // function keyword starts with function keyword, starts with function name
+  // and it will have parameter
+
+  function add(a, b) {
+    console.log(`Addition of ${a} and ${b} is ${a + b}`);
+  }
+  add(10, 20);
+
+  // Function expression: Write the function without any name means anonymous function
+  // sub(20,10);  // Cannot access 'sub' before initialization
+  let sub = function (a, b) {
+    // anonymous
+    console.log(`Subtraction of ${a} and ${b} is ${a - b}`);
+  };
+  // to invoke this anonymous function, we need to store this function in a variable which holds the whole function
+  sub(20, 10);
+
+  // Arrow Function    ES_6   2015
+  // Remove function keyword and add => after bracket
+  let mul = (a, b) => {
+    console.log(`Multiplication of ${a} and ${b} is ${a * b}`);
+  };
+  mul(10, 20);
+</script>

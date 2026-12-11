@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access Element Attributes and Style Property</title>
+  </head>
+  <body>
+    <image id="myImage" src="old-image.png" alt="Old Image" />
+    <button onclick="changeImage()">Change Image</button>
+    <script>
+      function changeImage() {
+        // Get the element by its ID
+        const imageElement = document.getElementById("myImage");
+        // Change the 'src' attribute value
+        imageElement.setAttribute("src", "new-image.png");
+        // Change the 'alt' attribute value
+        imageElement.setAttribute("alt", "New Image");
+        // Access Style Property
+        imageElement.style.color = "blue";
+        imageElement.style.fontSize = "16px";
+        imageElement.style.fontWeight = "Bold";
+      }
+    </script>
+  </body>
+</html>

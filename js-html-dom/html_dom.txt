@@ -1,0 +1,4 @@
+https://www.w3schools.com/js/js_htmldom_methods.asp
+
+To check the original property of an element. Use
+console.log("Original innerHTML:", myPara.innerHTML);

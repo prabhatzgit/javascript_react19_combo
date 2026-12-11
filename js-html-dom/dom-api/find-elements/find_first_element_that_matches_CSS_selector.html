@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="title">JavaScript HTML DOM</h1>
+
+    <p class="demo">First paragraph</p>
+    <p class="demo">Second paragraph</p>
+    <p class="demo">Third paragraph</p>
+
+    <div>
+      <p>Nested paragraph inside div</p>
+    </div>
+    <script>
+      // Find the first element with class "demo" by using Class
+      const firstDemoByClass = document.querySelector(".demo");
+      // Log its text
+      console.log(
+        "First Element from demo class by Class ➡️ " +
+          firstDemoByClass.innerText,
+      );
+      // Find the first element with class "demo" by using Id
+      const firstDemoByID = document.querySelector("#title");
+      // Log its text
+      console.log(
+        "First Element from demo class by ID ➡️ " + firstDemoByID.innerText,
+      );
+      // Find the first element with class "demo" by using Tag Name
+      const fetchDemoByTag = document.querySelector("p");
+      console.log(
+        "First Element from demo class by Tag ➡️ " + fetchDemoByTag.innerText,
+      );
+      const nested = document.querySelector("div > p");
+      console.log(
+        "First Element from demo class by Nested ➡️ " + nested.innerText,
+      );
+    </script>
+  </body>
+</html>

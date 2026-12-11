@@ -1,0 +1,182 @@
+Datatypes
+=========
+1. Primitive
+        number:  5 , 5.4 , -2.3 , 8.11111
+        string:  'sachin' , "virat" , '10' , 'true'
+        boolean:  true , false
+        undefined: undefined
+        bigint: 
+        symbol:
+
+2. non-primitive
+        Object:  {}   []
+
+
+
+undefined vs null
+=================
+1. when a variables is declared without any value, it will have 'undefined' value assigned by javascript
+   null is a valid value assigned by developers
+
+2. typeof undefined value is 'undefined'
+   typeof null value is 'object'  , // its a bug from javascript
+
+typeof null value is 'object', then datatype of null is primitive 
+
+Why type of null prints objects then because its a historical bug from javascript which is present since long time.
+
+
+
+variables
+=========
+-varibales are containers for storing data values.
+ variable is a name of the memory location
+-Variables in javascript can be declared using either one of the below 3 keywords:
+    1. var
+    2. let
+    3. const
+
+
+attribute                    var					let						 const
+===============================================================================================
+1. Introduced            since begining		     ECMASCRIPT-6(2015)		    ECMASCRIPT-6(2015)
+
+2. Value Change          value can be changed    value can be changed       cann't be changed
+                                                                            
+
+3. declaration without   initialization is		 initialization is		    mandatory
+initialization:          not mandatory           not mandatory	
+
+access without          accessible without       inaccessible without       inaccessible without
+initialization:         initialization           initialization             initialization
+                        (default: undefined)     (throws 'ReferenceError')  (throws 'ReferenceError')
+
+scope:                  5.function/global		 5.block/function/global	5.block/function/global
+
+redeclaration:          4.can be redeclared 	 4.cann't be redeclared		4.cann't be redeclared
+                        within the scope           within the scope           within the scope
+
+update:                 can be updated within    can be updated within        can't be updated within
+                        the scope                the scope                    the scope
+
+Hoisting:               hoisted and initialized  hoisted but not initialized  hoisted but not initialized
+                        with a 'default' value   ( error if accessed before   ( error if accessed before 
+                                                 declaration/initialization)  declaration/initialization)
+                        
+TDZ:                    No			 	            Yes				            Yes
+
+
+
+N:p - All variables (var,let,const) are hoisted but only 'var' variables are usable/reachable before initialization.
+-let/const variables are not reachable/usable before initialization (Temporal Dead Zone)
+
+
+javascript : Programming Language, Follows ECMASCRIPT Standards
+ECMA : European Computer Menufecturer Association
+ECMAScript : Set of standards 
+
+
+ES_5    Before June 2015
+ES_6    June 2015   ( let , const , class , extends , for-of, spread , REST)
+ES_7    2016
+ES_8    2017
+ES_9    2018
+.............
+ES_17   2026
+
+
+
+Variable Scope
+==============
+1. global
+2. function
+3. block
+
+JavaScript is a single-threaded, non-blocking, asynchronous programming language.
+
+1. The JavaScript Engine:
+
+Every modern browser (and runtime like Node.js) relies on a JavaScript engine to read and execute code. 
+The most famous is Google Chrome's V8, but Mozilla Firefox uses SpiderMonkey and Apple Safari uses JavaScriptCore.
+
+The engine executes code through two main steps:
+
+Parsing & Compilation: The engine parses the source code into an Abstract Syntax Tree (AST). It then uses Just-In-Time (JIT) compilation to translate the AST into machine-readable code on the fly for fast execution.
+
+Memory Management:
+
+Memory Heap: A large, unstructured memory region where objects, arrays, and functions are allocated and stored.
+
+Call Stack: A single-threaded LIFO (Last In, First Out) data structure that tracks function calls and their local variables.
+
+How Javascript works
+=====================
+-we have 2 type of Execution Context
+     1. Global (anonymous) when Global code is executed
+            Created first before any code runs. It creates the global object (window in browsers, global in Node.js) and sets up the this keyword.
+     2. Function :  when a function is executed. Created every time a function is invoked.
+
+When a function is called, its execution context is pushed onto the Call Stack. When the function returns, its context is popped off the stack. Because JavaScript is single-threaded, it can only execute one stack frame at a time.
+
+If function code is getting executed, we will see function inside the browswer.
+
+-Javascript code gets executed in 2 steps:
+    1. Memory Creation Phase (memory allocation happens for variables and functions)
+    2. Code Execution   (code gets executed line by line)
+
+When I try to load the program in browser, the code is getting executed means the first step means memory creation phase already done 
+
+Please refer to execution_steps.png
+
+In second step, code execution will happen line by line
+
+When the program code runs in browser
+
+
+Asynchronous JavaScript & The Event Loop
+Because JavaScript has only one call stack, a slow task (like fetching data from a server or setting a timer) would freeze the entire interface if executed synchronously. JavaScript handles this using the browser's Web APIs and the Event Loop.
+
+Key Components:
+Web APIs / Node APIs: Features provided by the runtime environment outside the JS engine (e.g., fetch(), setTimeout(), DOM event listeners). When called, these offload work to background threads managed by the browser or OS.
+
+Callback Queue (Task Queue): Holds finished asynchronous callbacks (like setTimeout callbacks or event handlers) waiting to be executed.
+
+Microtask Queue: Holds high-priority callbacks, such as Promise handlers (.then(), catch()) and queueMicrotask().
+
+The Event Loop: A continuous process that monitors the Call Stack and the Queues.
+
+Rule: If the Call Stack is empty, the Event Loop takes the first task from the Microtask Queue and pushes it onto the Call Stack.
+
+Once the Microtask Queue is completely cleared, it processes tasks from the Callback Queue.
+
+ +------------------+        +-------------------+
+ |   Call Stack     |        |     Web APIs      |
+ |  (Executing Code)|        | (fetch, timers)   |
+ +--------+---------+        +---------+---------+
+          |                            |
+          |                            v
+ +--------v---------+        +-------------------+
+ |    Event Loop    | <----- | Microtask/Callback|
+ | (Coordinates JS) |        |      Queues       |
+ +------------------+        +-------------------+
+
+ Note: If the compiler executes function, then it pauses the global execution context and 
+ continue with the function.
+ Once function execution is over, again it will return back to global code.
+
+
+Hoisting
+========
+-In Memory creation phase, javascript creates memory for all type of variables var/let/const
+-But, only for 'var' variables 'undefined' value is assigned, for let/const <value unavailable>
+-it allows us to use/access 'var' variables before the actual initialization, this is hoisting.
+
+
+
+Temporal Dead Zone
+==================
+-In Memory creation phase, javascript creates memory for all type of variables var/let/const
+-But, only for 'var' variables 'undefined' value is assigned, for let/const <value unavailable>
+-let/const variables can be accessed only after they are initialized with actual values
+-till the time they are not initialized, they cannot be used(even though they are there in memory)
+-the period when we can see the variables in memory but we cannot use them because they are not initialized is called TDZ.

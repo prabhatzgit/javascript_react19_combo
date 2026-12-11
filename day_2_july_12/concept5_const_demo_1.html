@@ -1,0 +1,26 @@
+<script>
+  // variable
+  const courseName = "React";
+  console.log(`CourseName: ${courseName}`);
+
+  // courseName = 'Angular'; // Assignment to constant variable
+
+  // object
+  // If the array is declared using const, still we can able to push(update) and delete the elements from array because
+  // Why: When we push or delete item from array, the address the cars variable holds is not changing
+  const cars = ["Tata", "Honda"];
+  cars.push("Maruti");
+  console.log(cars);
+  delete cars[1];
+  console.log(cars);
+
+  const user = {
+    name: "sanjay kumar",
+    role: "Trainer",
+    age: 65,
+  };
+  console.log(user);
+  delete user.age;
+  user.address = "Bangalore"; // objects allows to add new key
+  console.log(user);
+</script>

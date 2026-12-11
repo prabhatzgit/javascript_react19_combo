@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <h1>JavaScript HTML DOM</h1>
+    <p>First paragraph</p>
+    <p>Second paragraph</p>
+    <p>Third paragraph</p>
+  </head>
+  <body>
+    <script>
+      const title = document.getElementsByTagName("title");
+      console.log("Name of title : " + title.log);
+
+      const paragraphs = document.getElementsByTagName("p");
+      console.log("Name of Paragraphs : " + paragraphs.log);
+      // Log how many <p> elements we found
+      console.log("Number of <p> tags : " + paragraphs.length);
+      // Access the first <p> element
+      console.log("First Paragraph Name is : " + paragraphs[0].innerText);
+
+      // Change the content of second paragraph
+      paragraphs[1].innerHTML = "Updated content in Second Paragraph";
+
+      console.log(
+        "Second Paragraph Name after Update : " + paragraphs[1].innerText,
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <h1>JavaScript HTML DOM</h1>
+    <div id="demo">
+      <p>This is <strong>bold</strong> text.</p>
+    </div>
+    <script>
+      // Access the element
+      const divElementById = document.getElementById("demo");
+      // Get the current HTML content
+      console.log("HTML content : " + divElementById.innerHTML);
+
+      // Change the HTML content
+      divElementById.innerHTML = "<p>This is <em>italic</em> text now!</p>";
+      // Verify the updated content
+      console.log("Updated innerHTML : " + divElementById.innerHTML);
+    </script>
+  </body>
+</html>

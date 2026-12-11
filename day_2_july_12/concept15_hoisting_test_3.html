@@ -1,0 +1,40 @@
+<!-- 
+ 
+In JavaScript, hoisting is a phenomenon where variable and function declarations
+are conceptually moved to the top of their respective scopes, even if they're
+written later in the code. This behaviour applies to both global and local
+scopes. Here are some examples to illustrate hoisting: 
+
+-->
+
+<script>
+  console.log(myMessage); // Outputs "undefined", not an error
+  var myMessage = "Greetings!";
+</script>
+
+<!-- Example 2: Function Hoisting -->
+
+<script>
+  sayHello();
+  function sayHello() {
+    console.log("Hello, world!");
+  }
+</script>
+
+<!-- 
+
+Even though is defined after its call, JavaScript acts as if it
+were declared at the beginning of the scope, enabling its execution. 
+
+-->
+
+<!-- Example 3: Hoisting within Local Scopes -->
+
+<script>
+  function performTask() {
+    x = 100;
+    console.log("value of x : " + x);
+    var x;
+  }
+  performTask();
+</script>

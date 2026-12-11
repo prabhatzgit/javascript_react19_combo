@@ -1,0 +1,26 @@
+🔎 Explanation
+element.innerHTML returns the HTML markup inside the element (tags + text).
+
+You can also assign new HTML to it, which replaces the old content.
+
+In the example:
+
+First, we log the original <p> with <strong>.
+
+Then, we replace it with a new <p> containing <em>.
+
+👉 This is powerful for dynamically updating page content, but be careful: inserting unsanitized user input with innerHTML can cause security risks (XSS).
+
+
+🔎 Explanation
+element.textContent returns only the text, stripping out HTML tags.
+
+If you assign new text, it will be inserted as plain text — tags won’t be parsed as HTML.
+
+In the example:
+
+Original: "This is bold text." (the <strong> tag is ignored).
+
+Updated: "This is <em>italic</em> text now!" (the <em> is shown literally, not rendered as italic).
+
+👉 Use textContent when you want safe, raw text without worrying about HTML markup being interpreted.

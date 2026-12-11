@@ -1,0 +1,11 @@
+<script>
+  const obj = {
+    a: 1,
+    b: 2,
+    sum() {
+      return this.a + this.b;
+    },
+  };
+  const response = obj.sum.bind(obj);
+  console.log(response());
+</script>

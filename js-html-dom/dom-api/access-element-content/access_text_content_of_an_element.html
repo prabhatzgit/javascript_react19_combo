@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>JavaScript HTML DOM</h1>
+
+    <div id="demo">
+      <p>This is <strong>bold</strong> text.</p>
+    </div>
+
+    <script>
+      // Access the element
+      const myDiv = document.getElementById("demo");
+
+      // Get the current text content
+      console.log("Original textContent:", myDiv.textContent);
+      // Output: This is bold text.
+
+      // Change the text content (tags will be treated as plain text)
+      myDiv.textContent = "This is <em>italic</em> text now!";
+
+      // Verify the updated content
+      console.log("Updated textContent:", myDiv.textContent);
+      // Output: This is <em>italic</em> text now!
+    </script>
+  </body>
+</html>
